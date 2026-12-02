@@ -1,1 +1,23 @@
-# Assistente-I.A-Carlos-Ilson
+# HGRFDS-ADM
+
+## Cenário
+
+A **HGRFDS-ADM** atua no setor de arquivos, apoiando a busca por prontuários de ex-pacientes de forma organizada e dinâmica.
+
+## Público-alvo
+
+- Ex-pacientes
+- Instituições
+- Profissionais e setores responsáveis pela consulta e gestão dos arquivos
+
+## Necessidade
+
+Realizar uma busca interativa de prontuários de maneira mais rápida e dinâmica, reduzindo o tempo gasto em consultas manualmente.
+
+## Objetivo da assistente
+
+Facilitar a localização de prontuários específicos de ex-pacientes por meio de uma interação simples, direta e eficiente.
+
+## Projeto em PDF
+
+Baixe ou visualize o documento completo do projeto: [HGRFDS-ADM-Projeto.pdf](./HGRFDS-ADM-Projeto.pdf)

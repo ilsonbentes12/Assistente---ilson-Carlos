@@ -20,4 +20,4 @@ Facilitar a localização de prontuários específicos de ex-pacientes por meio 
 
 ## Projeto em PDF
 
-Baixe ou visualize o documento completo do projeto: [HGRFDS-ADM-Projeto.pdf](./HGRFDS-ADM-Projeto.pdf)
+Baixe ou visualize o documento completo do projeto: [HGR-Assistente-Projeto.pdf](./HGR-Assistente-Projeto.pdf)

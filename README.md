@@ -2,7 +2,7 @@
 
 ## Cenário
 
-A **HGRFDS-ADM** atua no setor de arquivos, apoiando a busca por prontuários de ex-pacientes de forma organizada e dinâmica.
+A **HGR-Assistente** atua no setor de arquivos, apoiando a busca por prontuários de ex-pacientes de forma organizada e dinâmica.
 
 ## Público-alvo
 

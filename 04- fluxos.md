@@ -40,7 +40,50 @@
 - Encerramento: “Obrigado por utilizar o HGR Assistente!”
 # - 7. Diagrama do fluxo.
 
-- Início → identificação da necessidade → coleta dos dados → pesquisa.
-- Resultado encontrado → informar o resultado → encerrar.
-- Resultado não encontrado ou falha → oferecer nova tentativa ou atendimento humano.
-- Atendimento humano → enviar o contexto da conversa → continuidade do atendimento.
+``
+```INÍCIO
+  |
+  v
+SAUDAÇÃO E APRESENTAÇÃO
+  |
+  v
+IDENTIFICAR NECESSIDADE DO USUÁRIO
+  |
+  v
+COLETAR DADOS NECESSÁRIOS
+  |
+  v
+REALIZAR PESQUISA NOS ARQUIVOS
+  |
+  v
+PRONTUÁRIO LOCALIZADO?
+  |
+  |----------------------|
+  | SIM                  | NÃO
+  v                      v
+INFORMAR RESULTADO       INFORMAR QUE NÃO
+AO USUÁRIO               ENCONTROU RESULTADO
+  |                      |
+  v                      v
+PRECISA DE MAIS          NOVA TENTATIVA?
+ALGUMA ORIENTAÇÃO?       |
+  |                      |-------------|
+  | SIM                  | SIM         | NÃO
+  v                      v             v
+IDENTIFICAR             COLETAR       ENCAMINHAR PARA
+NECESSIDADE             DADOS         ATENDIMENTO HUMANO
+NOVAMENTE               NOVAMENTE       |
+  |                                    v
+  |                              ENVIAR RESUMO
+  |                              DA CONVERSA
+  |                                    |
+  |                                    v
+  |                              ATENDENTE ASSUME
+  |                              O ATENDIMENTO
+  |                                    |
+  |                                    v
+  |----------------------------> ENCERRAR ATENDIMENTO
+                  NÃO
+                    |
+                    v
+             ENCERRAR ATENDIMENTO

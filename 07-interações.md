@@ -2,7 +2,6 @@ Integrações do assistente
   # - Interações do Assistente
 
 - ## - 1. Integrações previstas
-
 - API de consulta: permitirá localizar prontuários e documentos hospitalares autorizados.
 - Banco de dados: armazenará informações fictícias para testes e consultas.
 - Base de conhecimento: utilizará documentos autorizados para responder às dúvidas dos usuários.
@@ -10,7 +9,6 @@ Integrações do assistente
 - Atendimento humano: permitirá encaminhar solicitações que não forem resolvidas pelo assistente.
 
 - ## - 2. Primeira integração a implementar
-
 - Integração escolhida: consulta simulada de prontuários hospitalares.
 - Ferramenta: Flowise para organizar o fluxo de consulta e Ollama para processar as respostas.
 - Funcionamento: o usuário informa o número do prontuário e o assistente realiza uma busca na base de dados de testes.
@@ -25,7 +23,6 @@ Integrações do assistente
 - As informações serão utilizadas apenas para demonstrar o funcionamento da integração.
 
 - ## - 4. Plano B quando falhar
-
 - Falha na consulta: informar que não foi possível localizar o documento naquele momento.
 - Falha na conexão: solicitar que o usuário tente novamente.
 - Documento não encontrado: orientar a conferência dos dados informados.
@@ -33,7 +30,6 @@ Integrações do assistente
 - Problemas não resolvidos: encaminhar a solicitação para atendimento humano.
 
 - ## - 5. Segurança e privacidade
-
 - Utilizar somente dados fictícios durante os testes.
 - Permitir consultas apenas a usuários autorizados.
 - Proteger informações pessoais e documentos hospitalares.
@@ -42,7 +38,6 @@ Integrações do assistente
 - O assistente será uma ferramenta de apoio e não substituirá a autorização dos responsáveis pelo acesso aos prontuários.
 
 - ## - 6. Status da implementação
-
 - Planejamento das integrações: definido.
 - Plataforma principal: Flowise.
 - Modelo de IA: Ollama.

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="Demonstração local da HGR-Assistente com prontuários fictícios.">
+    <title>HGR-Assistente | Arquivo hospitalar</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <a class="brand" href="#inicio" aria-label="HGR-Assistente, início">
+          <span class="brand-mark" aria-hidden="true">H</span>
+          <span>
+            <strong>HGR<span class="brand-accent">.</span></strong>
+            <small>ASSISTENTE</small>
+          </span>
+        </a>
+
+        <p class="nav-label">ESPAÇO DE TRABALHO</p>
+        <nav class="navigation">
+          <a class="nav-link active" data-route="inicio" href="#inicio">
+            <span class="nav-icon" aria-hidden="true">⌂</span> Visão geral
+          </a>
+          <a class="nav-link" data-route="prontuarios" href="#prontuarios">
+            <span class="nav-icon" aria-hidden="true">▤</span> Prontuários
+          </a>
+          <a class="nav-link" data-route="documentos" href="#documentos">
+            <span class="nav-icon" aria-hidden="true">▧</span> Documentos
+          </a>
+          <a class="nav-link" data-route="administrador" href="#administrador">
+            <span class="nav-icon" aria-hidden="true">⚙</span> Administração
+          </a>
+          <a class="nav-link" data-route="busca" href="#busca">
+            <span class="nav-icon" aria-hidden="true">⌕</span> Buscar prontuário
+          </a>
+          <a class="nav-link" data-route="historico" href="#historico">
+            <span class="nav-icon" aria-hidden="true">◷</span> Histórico da sessão
+          </a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="privacy-card">
+          <span class="privacy-icon" aria-hidden="true">✓</span>
+          <strong>Ambiente de demonstração</strong>
+          <p>Esta versão usa apenas dados fictícios. Não insira informações reais de pacientes.</p>
+        </div>
+        <div class="user-card">
+          <span class="avatar" aria-hidden="true">HD</span>
+          <span><strong>Equipe do arquivo</strong><small>Sessão demonstrativa</small></span>
+          <span class="online-dot" aria-label="Demonstração ativa"></span>
+        </div>
+      </aside>
+
+      <main id="inicio" class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">HGR-Assistente <span>/</span> Arquivo hospitalar</div>
+          <div class="topbar-actions">
+            <div class="demo-badge"><span></span> MODO DEMONSTRAÇÃO</div>
+            <button id="export-report" class="toolbar-button" type="button" title="Baixar o histórico desta sessão como CSV">
+              <span aria-hidden="true">↓</span> Exportar
+            </button>
+            <button id="new-conversation" class="toolbar-button toolbar-primary" type="button">
+              <span aria-hidden="true">＋</span> Nova conversa
+            </button>
+          </div>
+        </header>
+
+        <div id="overview-view" class="page-view">
+          <section class="page-heading" aria-labelledby="page-title">
+            <div>
+              <p class="eyebrow">CENTRAL DO ARQUIVO</p>
+              <h1 id="page-title">Visão geral</h1>
+              <p class="page-subtitle">Encontre documentos de teste e acompanhe as consultas desta sessão.</p>
+            </div>
+            <div class="date-chip"><span aria-hidden="true">◷</span> Sessão atual</div>
+          </section>
+
+          <section class="stats-grid" aria-label="Resumo da demonstração">
+            <article class="stat-card">
+              <div class="stat-icon mint" aria-hidden="true">⌕</div>
+              <div><p>Consultas nesta sessão</p><strong id="search-count">0</strong></div>
+              <span class="stat-caption">atualizado agora</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon blue" aria-hidden="true">▤</div>
+              <div><p>Registros de teste</p><strong id="records-count">3</strong></div>
+              <span class="stat-caption">base fictícia</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon violet" aria-hidden="true">♙</div>
+              <div><p>Autorização</p><strong class="stat-word">Simulada</strong></div>
+              <span class="stat-caption">não é login real</span>
+            </article>
+          </section>
+
+          <div class="content-grid">
+            <section id="busca" class="assistant-panel panel" aria-labelledby="assistant-title">
+              <div class="panel-heading">
+                <div class="assistant-identity">
+                  <span class="assistant-avatar" aria-hidden="true">✦</span>
+                  <div>
+                    <h2 id="assistant-title">HGR Assistente</h2>
+                    <span class="assistant-status"><i></i> Pronta para ajudar</span>
+                  </div>
+                </div>
+                <span class="text-pill">LLM não conectado · dados fictícios</span>
+              </div>
+
+              <div id="conversation" class="conversation" aria-live="polite" aria-label="Conversa com a assistente">
+                <div class="message assistant-message">
+                  <span class="message-avatar" aria-hidden="true">✦</span>
+                  <div class="message-content">
+                    <p>Olá! Sou a HGR Assistente. Como posso ajudar?</p>
+                    <p>Informe um <strong>número de prontuário fictício</strong> e o tipo de documento que deseja consultar. Os resultados vêm de uma base local demonstrativa.</p>
+                  </div>
+                </div>
+              </div>
+
+              <form id="search-form" class="search-form">
+                <label for="record-number">Identificação do paciente</label>
+                <div class="input-wrap">
+                  <span aria-hidden="true">⌕</span>
+                  <input id="record-number" name="prontuario" type="text" placeholder="Código, CPF, Cartão SUS ou nome da mãe" autocomplete="off" maxlength="64" required>
+                </div>
+
+                <label for="document-type">Tipo de documento</label>
+                <select id="document-type" name="tipo_documento">
+                  <option value="prontuario">Prontuário</option>
+                  <option value="exames">Exames</option>
+                  <option value="alta">Resumo de alta</option>
+                </select>
+
+                <label class="authorization-toggle" for="authorized-demo">
+                  <input id="authorized-demo" type="checkbox" checked>
+                  <span>Simular usuário autorizado</span>
+                </label>
+                <p class="field-note">A autorização é apenas demonstrativa; não substitui autenticação nem controle de acesso.</p>
+
+                <button class="primary-button" type="submit">
+                  <span aria-hidden="true">⌕</span> Consultar arquivo
+                </button>
+              </form>
+
+              <div class="quick-searches">
+                <span>Experimente:</span>
+                <button type="button" class="example-chip" data-record="TESTE-0001">TESTE-0001</button>
+                <button type="button" class="example-chip" data-record="TESTE-0002">TESTE-0002</button>
+                <button type="button" class="example-chip" data-record="TESTE-9999">Sem resultado</button>
+              </div>
+            </section>
+
+            <aside class="right-column">
+              <section id="historico" class="history-panel panel" aria-labelledby="history-title">
+                <div class="section-title-row">
+                  <div>
+                    <p class="eyebrow">ATIVIDADE RECENTE</p>
+                    <h2 id="history-title">Histórico da sessão</h2>
+                  </div>
+                  <div class="history-actions">
+                    <span class="history-count" id="history-count">0</span>
+                    <button id="clear-history" class="small-button" type="button" disabled>Limpar</button>
+                  </div>
+                </div>
+                <div id="history-list" class="history-list">
+                  <div class="empty-state">
+                    <span aria-hidden="true">◷</span>
+                    <p>Suas consultas aparecerão aqui durante esta sessão.</p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="help-panel" aria-labelledby="help-title">
+                <span class="help-icon" aria-hidden="true">i</span>
+                <div>
+                  <h2 id="help-title">Como usar</h2>
+                  <p>Digite um dos códigos fictícios acima e escolha o documento. Se não houver correspondência, confira os dados ou tente outro código.</p>
+                  <a href="#seguranca">Sobre privacidade <span aria-hidden="true">→</span></a>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </div>
+
+        <section id="prontuarios-view" class="page-view records-view" aria-labelledby="records-title" hidden>
+          <header class="records-heading">
+            <div>
+              <p class="eyebrow">BASE DE DEMONSTRAÇÃO</p>
+              <h1 id="records-title">Prontuários fictícios</h1>
+              <p class="page-subtitle">Selecione um registro de teste para consultar seus documentos simulados.</p>
+            </div>
+            <label class="records-filter">
+              <span>Filtrar código</span>
+              <input id="records-filter" type="search" placeholder="Ex.: TESTE-0001" autocomplete="off">
+            </label>
+          </header>
+          <section class="records-panel panel" aria-label="Lista de prontuários de demonstração">
+            <div class="records-table-wrap">
+              <table class="records-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Código de teste</th>
+                    <th scope="col">Documentos disponíveis</th>
+                    <th scope="col">Localização fictícia</th>
+                    <th scope="col"><span class="sr-only">Ação</span></th>
+                  </tr>
+                </thead>
+                <tbody id="records-list"></tbody>
+              </table>
+              <p id="records-empty" class="records-empty" hidden>Nenhum código de teste corresponde ao filtro.</p>
+            </div>
+          </section>
+          <p class="records-disclaimer">Os códigos e as localizações são fictícios. Esta tela não consulta registros hospitalares reais.</p>
+        </section>
+
+        <section id="documentos-view" class="page-view records-view" aria-labelledby="documents-title" hidden>
+          <header class="records-heading">
+            <div>
+              <p class="eyebrow">IDENTIFICAÇÃO FICTÍCIA</p>
+              <h1 id="documents-title">Documentos do paciente</h1>
+              <p class="page-subtitle">A demonstração aceita CPF, Cartão do SUS ou nome da mãe para localizar um cadastro de teste.</p>
+            </div>
+            <label class="records-filter">
+              <span>Filtrar documentos</span>
+              <input id="documents-filter" type="search" placeholder="CPF, Cartão SUS ou nome da mãe" autocomplete="off">
+            </label>
+          </header>
+          <section class="records-panel panel" aria-label="Documentos de identificação fictícios">
+            <div class="records-table-wrap">
+              <table class="records-table documents-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Código de teste</th>
+                    <th scope="col">CPF fictício</th>
+                    <th scope="col">Cartão do SUS fictício</th>
+                    <th scope="col">Nome da mãe fictício</th>
+                    <th scope="col"><span class="sr-only">Ação</span></th>
+                  </tr>
+                </thead>
+                <tbody id="documents-list"></tbody>
+              </table>
+              <p id="documents-empty" class="records-empty" hidden>Nenhum cadastro fictício corresponde ao filtro.</p>
+            </div>
+          </section>
+          <p class="records-disclaimer">Os identificadores são inválidos e servem somente para teste. Não insira dados reais de pacientes.</p>
+        </section>
+
+        <section id="admin-view" class="page-view admin-view" aria-labelledby="admin-title" hidden>
+          <header class="records-heading">
+            <div>
+              <p class="eyebrow">ÁREA ADMINISTRATIVA · DEMONSTRAÇÃO</p>
+              <h1 id="admin-title">Administração de prontuários</h1>
+              <p class="page-subtitle">Cadastre registros fictícios e acompanhe os dados incluídos nesta sessão.</p>
+            </div>
+            <div class="admin-header-actions">
+              <button id="open-attachments" class="toolbar-button" type="button">
+                <span aria-hidden="true">↑</span> Anexar arquivos digitalizados
+              </button>
+              <button id="open-register-form" class="toolbar-button toolbar-primary" type="button">
+                <span aria-hidden="true">＋</span> Cadastrar novo prontuário
+              </button>
+            </div>
+          </header>
+
+          <aside class="admin-warning" role="note">
+            <span aria-hidden="true">!</span>
+            <p><strong>Somente demonstração:</strong> use dados e arquivos fictícios. Cadastros e anexos ficam apenas na memória do navegador e desaparecem ao recarregar a página. Nada é enviado a um servidor; não há login, banco de dados ou segurança para informações reais.</p>
+          </aside>
+
+          <section class="attachment-panel panel" aria-labelledby="attachments-title">
+            <div class="attachment-heading">
+              <div>
+                <p class="eyebrow">ARQUIVOS DE TESTE</p>
+                <h2 id="attachments-title">Documentos digitalizados</h2>
+                <p class="page-subtitle">Atestado, ficha de atendimento, exames, RG, CPF, Cartão do SUS e comprovante de endereço.</p>
+              </div>
+              <span id="attachment-count" class="history-count">0</span>
+            </div>
+
+            <form id="attachment-form" class="attachment-form" hidden>
+              <div class="attachment-fields">
+                <label for="attachment-record">
+                  Prontuário de teste
+                  <select id="attachment-record" required></select>
+                </label>
+                <label for="attachment-category">
+                  Tipo de documento
+                  <select id="attachment-category" required>
+                    <option value="Atestado médico">Atestado médico</option>
+                    <option value="Ficha de atendimento">Ficha de atendimento</option>
+                    <option value="Resultados de exame">Resultados de exame</option>
+                    <option value="RG">RG</option>
+                    <option value="CPF">CPF</option>
+                    <option value="Cartão do SUS">Cartão do SUS</option>
+                    <option value="Comprovante de endereço">Comprovante de endereço</option>
+                  </select>
+                </label>
+                <label class="attachment-file-field" for="attachment-files">
+                  Arquivos digitalizados (PDF, JPG ou PNG; até 10 MB por arquivo)
+                  <input id="attachment-files" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple required>
+                </label>
+              </div>
+              <div class="attachment-form-actions">
+                <button id="cancel-attachments" class="toolbar-button" type="button">Cancelar</button>
+                <button class="toolbar-button toolbar-primary" type="submit">Anexar arquivos</button>
+              </div>
+            </form>
+
+            <div class="attachment-list-heading">
+              <h3 id="attachment-list-title">Anexos do prontuário</h3>
+              <label for="attachment-list-record">Prontuário</label>
+              <select id="attachment-list-record"></select>
+            </div>
+            <div id="attachment-list" class="attachment-list"></div>
+            <p id="attachment-empty" class="attachment-empty">Nenhum arquivo anexado neste prontuário de demonstração.</p>
+          </section>
+
+          <form id="register-form" class="register-form panel" hidden>
+            <div class="register-form-heading">
+              <div>
+                <p class="eyebrow">NOVO REGISTRO</p>
+                <h2>Cadastrar prontuário fictício</h2>
+              </div>
+              <button id="close-register-form" class="small-button" type="button" aria-label="Fechar formulário">Fechar</button>
+            </div>
+            <div class="register-fields">
+              <label for="register-cpf">
+                CPF fictício
+                <input id="register-cpf" name="cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off" maxlength="14" required>
+              </label>
+              <label for="register-sus">
+                Cartão do SUS fictício
+                <input id="register-sus" name="cartao-sus" type="text" inputmode="numeric" placeholder="000 0000 0000 0000" autocomplete="off" maxlength="18" required>
+              </label>
+              <label for="register-mother">
+                Nome da mãe fictício
+                <input id="register-mother" name="nome-mae" type="text" placeholder="Ex.: Mãe fictícia 004" autocomplete="off" maxlength="100" required>
+              </label>
+            </div>
+            <div class="register-form-actions">
+              <button id="cancel-register" class="toolbar-button" type="button">Cancelar</button>
+              <button class="toolbar-button toolbar-primary" type="submit">Salvar prontuário</button>
+            </div>
+          </form>
+
+          <section class="admin-records panel" aria-labelledby="admin-records-title">
+            <div class="admin-list-heading">
+              <div>
+                <p class="eyebrow">CADASTROS DA SESSÃO</p>
+                <h2 id="admin-records-title">Prontuários cadastrados</h2>
+              </div>
+              <span id="admin-record-count" class="history-count">3</span>
+            </div>
+            <div id="admin-record-list" class="admin-record-list"></div>
+          </section>
+          <p class="records-disclaimer">Os dados nesta tela são fictícios e temporários; a interface não implementa autenticação administrativa.</p>
+        </section>
+
+        <footer id="seguranca" class="page-footer">
+          <span>HGR-Assistente <span aria-hidden="true">·</span> Protótipo para demonstração</span>
+          <span><span class="footer-lock" aria-hidden="true">⌑</span> Não conectado a arquivos hospitalares reais</span>
+        </footer>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
